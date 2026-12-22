@@ -1,0 +1,14 @@
+empty polynomial: 5 3 1023 inputs, 52 partitions
+empty polynomial: 5 4 31 inputs, 52 partitions
+empty polynomial: 6 3 6 inputs, 203 partitions
+finite projection: 61 basis vectors on cube of size 1024
+simple quotient support: 51 partitions
+signed reflections: 16 biased product eigenvectors
+exact interpolation: 8 sizes through L=51
+cylinders: 256 support points, 3424 maximal pairs, 32 ordered equalities
+cylinders: 256 support points, 3424 maximal pairs, 16 ordered equalities
+cylinders: 256 support points, 3424 maximal pairs, 0 ordered equalities
+cylinders: 1 support points, 0 maximal pairs, 0 ordered equalities
+integer sufficient estimates at t=2048, all 3 <= k <= 2046
+integer sufficient estimates at t=2049, all 3 <= k <= 2047
+integer sufficient estimates at t=4096, all 3 <= k <= 4094

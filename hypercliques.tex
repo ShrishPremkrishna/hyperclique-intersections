@@ -1,0 +1,608 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1.05in,top=1.02in,bottom=1.04in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{145567}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered,
+  pdftitle={Clique intersections in uniform hypergraphs for large cliques},
+  pdfauthor={Shrish Premkrishna (project lead)}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Clique intersections in uniform hypergraphs}
+\fancyhead[R]{\small\itshape Shrish Premkrishna}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cl}{K^{(k)}_t}
+\newcommand{\wh}{\widehat}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\scshape\color{ink} 21 December 2026}\\[11pt]
+{\LARGE\bfseries Clique intersections in uniform hypergraphs\\[4pt]
+for large cliques}\\[10pt]
+{\large Shrish Premkrishna}\quad{\small\itshape Project lead}
+\end{center}
+
+\begin{abstract}
+Let $\F$ be a family of labelled $k$-uniform hypergraphs on $n$ vertices.
+Suppose $x\cap y$ contains a clique on $t$ vertices for all $x,y\in\F$,
+including $x=y$.
+For $n\ge t\ge2048$ and $3\le k\le t-2$, the maximum density is
+$2^{-\binom tk}$, with equality only for the family of all hypergraphs
+containing a fixed copy. This answers a question of Fang and Huang for
+each fixed $k\ge3$. We prove a product-measure bound for two families
+whose cross-pairs differ on a clique, and characterize equality.
+We adapt Fang and Huang's Fourier construction. A bound on the
+coefficients of a collision probability polynomial allows the construction
+to work for arbitrarily many vertices.
+\end{abstract}
+
+\section{Results}
+
+Write $[n]=\{1,\ldots,n\}$ and identify a $k$-uniform hypergraph with
+its edge set $x\subseteq E_n=\binom{[n]}k$ or its binary indicator.
+A copy of $\cl$ is $K_U=\binom Uk$ for some $U\in\binom{[n]}t$. Put
+\[
+ q_n=|E_n|=\binom nk,\qquad M=\binom tk,\qquad
+ \Delta=\binom{t-1}{k-1}=\frac{kM}{t}.
+\]
+Distinct copies have at most $M-\Delta$ edges in common.
+Two families $\A,\B\subseteq 2^{E_n}$ are \emph{separated by cliques}
+if for every $x\in\A$ and $y\in\B$ some $K_U$ is contained in
+$x\triangle y$. The witness $U$ may depend on the pair.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge t\ge2048$ and $3\le k\le t-2$.
+Let $\mu$ be any product probability measure on $2^{E_n}$, allowing
+different biases and deterministic coordinates. If $\A,\B$ are
+separated by cliques, then
+\[
+                      \mu(\A)\mu(\B)\le 4^{-M}.
+\]
+Within this class of pairs, equality holds exactly when there are a
+copy $J=K_U$ and a pattern $a\in\{0,1\}^J$ such that every coordinate
+of $J$ is fair and, writing $\Omega=\supp\mu$,
+\[
+ \A\cap\Omega=\{x\in\Omega:x|_J=a\},\qquad
+ \B\cap\Omega=\{x\in\Omega:x|_J=1-a\}.
+\]
+\end{theorem}
+
+Thus each pattern permits \emph{every} outside assignment in the support.
+Points outside the support still have to satisfy the separation hypothesis.
+For fixed marginals the upper bound is attained if and only if some
+copy has all its edges fair.
+
+\begin{corollary}\label{cor:uniform}
+Under the same numerical hypotheses, suppose every $x\in\A$, $y\in\B$
+agree on all edges of some $K_U$. Then
+\[
+                    |\A|\,|\B|\le 4^{q_n-M}.
+\]
+Equality holds exactly when the two families are the same full cylinder
+fixing a pattern on one copy. If instead $x\cap y$ must contain a copy,
+the bound holds with equality exactly for two identical families of all
+supersets of a fixed copy. In particular a $\cl$-intersecting family
+$\F$ has $|\F|\le 2^{q_n-M}$, with precisely these families of
+supersets giving equality.
+\end{corollary}
+
+\begin{proof}
+Take the uniform measure and replace each $y$ by $E_n\setminus y$.
+The agreement set becomes the difference set, and uniform measure
+is preserved. The opposite patterns in Theorem~\ref{thm:main} become
+identical. Intersection implies agreement. In an extremal cylinder
+take the member with all outside bits zero on both sides. Its edge
+set has size at most $M$ and contains a copy, so the pattern is all
+ones. The converse is immediate. Take $\A=\B=\F$ for the last claim.
+\end{proof}
+
+In the single-family assertion we include the pair $(x,x)$ for each
+member. Under the distinct-pairs convention, the same bound holds.
+For $n>t$ an extremal family has at least two members, so each contains
+a copy and the equality statement is unchanged. For $n=t$ every
+singleton is then extremal. With our convention the unique extremal
+family in that case is $\{E_t\}$. For separation at $n=t$ the only
+possible witness is $E_t$ itself, so equality requires all coordinates
+to be fair.
+
+\subsection*{Context and scope}
+For a single family and any prescribed collection of witnesses, Chung,
+Frankl, Graham and Shearer proved that agreement and intersection have
+the same maximum size \cite[Lemma 2.6]{EFF}.
+Ellis, Filmus and Friedgut \cite{EFF} proved the triangle case for graphs
+and conjectured the extension to cliques. Berger and Zhao
+\cite[Theorems 1.5 and 1.8]{BZ} treated cross-$K_t$-intersection and
+the more general cross-$t$-chromatic-agreement setting for $t=3,4$.
+They also asked about tetrahedra in triple systems \cite[Problem 6.1]{BZ}.
+Ge \cite[Conjecture 1.3]{Ge} formulated size, uniqueness and stability
+assertions for complete uniform hypergraphs. Corollary~\ref{cor:uniform}
+gives the size and uniqueness assertions in the stated range.
+
+Mani and Zhang \cite[Question 1.6 and Theorems 1.7--1.8]{MZ} asked the
+question for triple systems and settled the tetrahedron case and the
+five-clique case for graphs.
+For five-cliques in triple systems, Badalov \cite[Theorems 1 and 2]{Ba}
+proved the size bound for $5\le n\le13$ and for all $n\ge5$ under the
+additional condition that every witness can be chosen to contain a
+prescribed four-set.
+
+Fang and Huang \cite[Theorem 1.2]{FH} proved the graph result for large
+$t$. Their Question 7.2 asks whether the method extends to the size bound
+for fixed uniformity and sufficiently large $t$. Corollary~\ref{cor:uniform}
+answers this for each fixed $k\ge3$, allowing $k$ to vary as well.
+The moving endpoint $k=t-1$ and stability are outside our conclusions.
+The number $2048$ is a sufficient threshold. We have made no attempt
+to optimize it.
+
+\section{A Fourier certificate for product measures}\label{sec:certificate}
+
+For $S\subseteq E_n$ write $v(S)=|\bigcup_{e\in S}e|$.
+We use the uniform Walsh expansion
+\[
+ f(S)=\sum_{D\subseteq E_n}\wh f(D)\chi_D(S),\quad
+ \chi_D(S)=(-1)^{|D\cap S|},\quad
+ \wh f(D)=2^{-q_n}\sum_{S\subseteq E_n} f(S)\chi_D(S).
+\]
+Call $D$ \emph{clique-free} if it contains no $K_U$.
+A \emph{certificate} is a real function $f$ with $\wh f$ supported on
+clique-free sets and
+\begin{equation}\label{eq:cert}
+ f(\varnothing)=2^M-1,\qquad |f(S)|\le1\ \ (S\ne\varnothing),\qquad
+ |f(S)|<1\ \ (v(S)>t).
+\end{equation}
+
+\begin{lemma}\label{lem:reduction}
+For $n\ge t>k\ge2$ with $\Delta>1$, a certificate implies the
+product bound and the equality statement of Theorem~\ref{thm:main}.
+\end{lemma}
+
+\begin{proof}
+We adapt the uniform cross-family argument of Berger and Zhao
+\cite[Proposition 2.1]{BZ}. Ellis, Filmus and Friedgut \cite[Section 4]{EFF}
+used tensor products of one-bit operators for biased graph measures.
+Here signed reflections preserve the eigenvalues for arbitrary marginals.
+
+\smallskip\noindent\emph{The operator.}
+Work on $\Omega$, a cube on the free coordinates
+$H=\{e:0<p_e<1\}$, where $p_e=\mu(x_e=1)$.
+On $L^2(\mu)$ let $P_e$ average coordinate $e$ using its own marginal,
+and put $R_e=2P_e-I$. A deterministic coordinate gives $R_e=I$.
+The $P_e$ are commuting orthogonal projections, so the $R_e$ are
+commuting self-adjoint reflections. Define
+\[
+                      T=\sum_D\wh f(D)\prod_{e\in D}R_e.
+\]
+Each product has zero matrix entry from $y$ to $x$ unless
+$x\triangle y\subseteq D$. Separation therefore gives
+$\langle\ind_\A,T\ind_\B\rangle_\mu=0$. This uses only the positions
+of the zero entries, allowing the remaining entries to have either sign.
+
+For each $S\subseteq H$ the product basis function
+\[
+                     \psi_S(x)=\prod_{e\in S}
+                     \frac{x_e-p_e}{\sqrt{p_e(1-p_e)}}
+\]
+has eigenvalue $f(S)$, since $R_e$ changes its sign exactly when
+$e\in S$. These functions are orthonormal by independence and span
+by dimension. In particular $T$ has norm at most one on mean-zero
+functions. Put $a=\mu(\A)$, $b=\mu(\B)$ and write $u=\ind_\A-a$,
+$w=\ind_\B-b$. Then
+\[
+ (2^M-1)ab=-\langle u,Tw\rangle_\mu
+       \le\norm u_2\norm w_2=\sqrt{a(1-a)b(1-b)}.
+\]
+If $ab>0$, divide by $\sqrt{ab}$ and use
+$\sqrt{(1-a)(1-b)}\le1-\sqrt{ab}$, which follows from
+$a+b\ge2\sqrt{ab}$. This proves the bound, including the trivial
+case $ab=0$.
+
+\smallskip\noindent\emph{Equality forces a full cylinder.}
+At equality $a=b=2^{-M}$. Both centered functions attain the norm
+bound, by Cauchy--Schwarz applied with $T$ on either side.
+By \eqref{eq:cert} their expansions use only sets $S$ with $v(S)\le t$,
+hence $|S|\le M$. Thus both indicators on $\Omega$ have multilinear
+degree at most $M$. This degree bound survives replacing any free bit
+$x_e$ by $1-x_e$.
+
+We adapt the minimal-member argument of Fang and Huang
+\cite[proof of Theorem 1.2, p.~4]{FH} to two families.
+Make such replacements on both sides so that a point of $\A\cap\Omega$
+becomes the origin on $H$. In these coordinates choose an inclusion-minimal
+member $J$ of $\B\cap\Omega$, viewed as a subset of $H$.
+Separation from the origin makes $J$ contain a copy.
+On setting the bits of $H\setminus J$ to zero, minimality makes the
+second indicator exactly $\prod_{e\in J}x_e$. By uniqueness of multilinear
+representation on a cube, $|J|\le M$, whence $J=K_U$.
+On this same subcube the first family consists only of the origin,
+by separation from $J$.
+
+Consequently the coefficient of $\prod_{e\in J}x_e$ is $(-1)^M$ for
+the first indicator and $1$ for the second. No monomial can involve
+all of $J$ and any further bit. These coefficients therefore persist
+for \emph{each} assignment $z$ to $H\setminus J$, so both fibers are
+nonempty. At a common $z$ each cross-pair must differ everywhere on
+$J$. The fibers are thus singletons with opposite patterns, say
+$a_z$ and $1-a_z$.
+
+As in the adjacent-assignment argument of Berger and Zhao
+\cite[proof of Lemma 2.8]{BZ}, compare neighboring $z,z'$ differing
+only at $e$. The difference between the first point at $z$ and the
+second at $z'$ lies in $J\cup\{e\}$. No other copy fits there, since
+it would need at least $\Delta>1$ edges outside $J$. Hence $a_z=a_{z'}$.
+Connectivity gives constant patterns, also when there are no outside
+free bits. Undo the bit replacements. The product of the masses of
+the resulting full cylinders is
+$\prod_{e\in J}p_e(1-p_e)$, equal to $4^{-M}$ exactly when every
+$p_e$ on $J$ is $1/2$. This proves both directions.
+\end{proof}
+
+\paragraph{Graph consequence.}
+For $k=2$, $n\ge t$ and sufficiently large $t$, Fang and Huang
+\cite[Theorem 2.1]{FH} give \eqref{eq:cert} with bound $t^{-7}$ for
+$v(S)>t$ and the required Fourier support. Lemma~\ref{lem:reduction}
+gives Theorem~\ref{thm:main} and Corollary~\ref{cor:uniform} in this range.
+This proves the size and uniqueness parts of Berger and Zhao's
+Conjecture~1.6 \cite{BZ} for large $t$. We give no explicit graph threshold.
+
+\paragraph{Strategy for hypergraphs.}
+Henceforth assume $t\ge2048$ and $3\le k\le t-2$. We follow the
+projection, correction series and random quotients of Fang and Huang
+\cite[Sections 3--5]{FH}. On a finite host the gap $\Delta$ makes it
+enough to charge overlaps to pairs of copies. In passing to larger
+hosts, an edge disappears as soon as \emph{any} two of its vertices
+receive the same label. We control simultaneous disappearances by
+counting independent equalities in a polynomial expansion.
+
+\section{A certificate on a finite host}\label{sec:finite}
+
+Set $N=M^8$. We will use the following uniform estimate.
+\begin{equation}\label{eq:gap}
+             \Delta>25t\log_2 M .
+\end{equation}
+Indeed, for $3\le k\le t-3$ we have $M\ge\binom t3$. Since
+$x/\log_2 x$ is increasing for $x\ge3$,
+\[
+ \frac{\Delta}{\log_2 M}
+ \ge\frac3t\frac{\binom t3}{\log_2\binom t3}
+ \ge\frac{(t-1)(t-2)}{6\log_2 t}.
+\]
+For $k=t-2$ we have $M=\binom t2$ and $\Delta=\binom{t-1}2$, giving
+the same lower bound with $4$ in place of $6$. Now $t-3>150\log_2 t$
+at $t=2048$ and the difference is increasing thereafter.
+Since $(t-1)(t-2)>t(t-3)$, this proves \eqref{eq:gap}.
+
+\begin{lemma}\label{lem:finite}
+On $2^{E_N}$ there is a vertex-permutation-invariant function $f_N$
+with clique-free Fourier support such that
+\[
+ f_N(\varnothing)=2^M-1,\qquad
+ f_N(S)=(-1)^{|S|+1}\quad(1\le v(S)\le t),\qquad
+ |f_N(S)|\le M^{-3}\quad(v(S)>t).
+\]
+\end{lemma}
+
+\begin{proof}
+For each $t$-set $U\subseteq[N]$, let $P_U$ average uniformly over
+the bits of $K_U$. On Walsh frequencies it keeps precisely the $D$
+with $D\cap K_U=\varnothing$. Let $P$ project onto the \emph{union}
+of these frequency sets, keeping a frequency just once however many
+sets contain it. Thus $P_UP=P_U$. We will construct $g$ with $Pg=0$
+and then complement its frequencies.
+
+Let $\mathcal L=\{S:v(S)\le t\}$, let $B_0$ denote multiplication by
+$\ind_{\mathcal L}$, and define
+\[
+ \C=\left\{u:\sum_{S\subseteq K_U}u(S)=0\text{ for every }U\right\},
+ \qquad \norm u_*=\max_{S\ne\varnothing}|u(S)|.
+\]
+On $\C$ this is a norm, since $|u(\varnothing)|\le(2^M-1)\norm u_*$.
+Moreover $PB_0$ preserves $\C$, as
+$(P_UPB_0u)(\varnothing)=(P_UB_0u)(\varnothing)=(P_Uu)(\varnothing)$.
+
+\smallskip\noindent\emph{Contraction.}
+We claim that on $\C$,
+\begin{equation}\label{eq:eta}
+ \norm{PB_0u}_*\le\eta\norm u_*,
+ \qquad \eta=(tN^t+2N^{3t})2^{-\Delta}.
+\end{equation}
+Normalize $\norm u_*=1$. First estimate the sum of the individual
+averages. If $S\subseteq K_U$ then $(P_UB_0u)(S)=0$ by cancellation.
+Otherwise $S\setminus K_U$ uses an outside vertex. For
+$(S\setminus K_U)\cup R$ to belong to $\mathcal L$, a uniform
+$R\subseteq K_U$ must omit some vertex of $U$. Each vertex belongs
+to $\Delta$ edges of $K_U$, so this has probability at most
+$t2^{-\Delta}$. All sampled arguments are nonempty. Summing over $U$
+costs at most $tN^t2^{-\Delta}$.
+
+For the error $\sum_U P_U-P$ let $h(D)$ count the copies missed
+entirely by $D$. The multiplier $h(D)-\ind_{\{h(D)>0\}}$ lies between
+zero and $\binom{h(D)}2$, even for many simultaneous misses. A uniform
+$D$ misses two distinct copies with probability
+$2^{-|K_U\cup K_V|}\le2^{-M-\Delta}$. Thus
+\[
+  2^{-q_N}\sum_D\binom{h(D)}2\le N^{2t}2^{-M-\Delta}.
+\]
+Every member of $\mathcal L$ lies inside some $K_U$. Counting the
+exceptional empty input once gives
+\[
+             \sum_S |(B_0u)(S)|\le 2^M+N^t2^M\le 2N^t2^M .
+\]
+Each $|\wh{B_0u}(D)|$ is at most $2^{-q_N}$ times this last bound.
+By Walsh inversion the pointwise error is at most
+$2N^t2^M\cdot N^{2t}2^{-M-\Delta}=2N^{3t}2^{-\Delta}$.
+This proves \eqref{eq:eta}. In particular, by \eqref{eq:gap},
+\[
+             \eta\le 3 M^{24t}2^{-\Delta}<3M^{-t}\le\tfrac12 M^{-3}.
+\]
+
+\smallskip\noindent\emph{Correction.}
+Let $g_0=2^M\ind_{\{\varnothing\}}-\ind_{\mathcal L}$, so
+$g_0\in\C$, $B_0g_0=g_0$ and $\norm{g_0}_*=1$. Set
+\[
+             y=\sum_{i=1}^{\infty}(PB_0)^i g_0,\qquad
+             g=g_0-(I-B_0)y .
+\]
+The series converges in the finite-dimensional normed space $\C$, with
+$\norm y_*\le\eta/(1-\eta)\le M^{-3}$. Every term lies in the range of
+$P$, so $Py=y$. Also $y=Pg_0+PB_0y$, whence $Pg=0$.
+Multiplication by $(-1)^{|S|}$ sends frequency $D$ to $E_N\setminus D$.
+Each surviving $D$ meets every $K_U$, so its complement is clique-free.
+Thus $f_N(S)=(-1)^{|S|}g(S)$ has the desired support. The correction
+leaves $\mathcal L$ unchanged and equals $-y$ off it before multiplication
+by the sign. All operations commute with vertex permutations.
+\end{proof}
+
+\section{The probability that every edge collapses}\label{sec:collapse}
+
+Label $[n]$ independently and uniformly from $[m]$. For $S\subseteq E_n$
+let $z_S(m)$ be the probability that each edge has two vertices of the
+same colour. Thus $m^nz_S(m)$ counts proper colourings of Voloshin's
+pure $C$-hypergraph $([n],S,\varnothing)$ and is its chromatic polynomial
+evaluated at $m$ \cite{V}. We need a bound on the coefficients that is
+uniform in the numbers of vertices and edges.
+
+\begin{lemma}\label{lem:collision}
+For every nonempty $S$ and all positive integers $m$,
+\[
+ z_S(m)=\sum_{r=1}^{n-1} c_r m^{-r},\qquad
+ |c_r|\le 2^{r-1}\binom k2^{\!r}.
+\]
+In particular if $p_S(x)=\sum_{1\le r<M}c_rx^r$, taking absent
+coefficients to be zero, then $p_S(0)=0$ and for $m\ge 4k^2$,
+\begin{equation}\label{eq:tail}
+             |z_S(m)-p_S(1/m)|\le (k^2/m)^M .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $F$ for the indicator that every edge collapses.
+For a partition $\pi$ of $[n]$ let $I_\pi$ indicate that labels are
+constant within blocks, allowing different blocks to have equal labels.
+The rank $r=n-|\pi|$ counts the equalities imposed, and
+$\E I_\pi=m^{-r}$.
+
+Start with $I_\pi F$ for the discrete partition. If every edge has
+two vertices in the same block, $I_\pi F=I_\pi$ and the term is finished.
+Otherwise choose the first edge in a fixed order that meets $k$ distinct
+blocks. With its labels in vertex order denoted by $b_1,\ldots,b_k$,
+its collision indicator is
+\begin{equation}\label{eq:repeat}
+            1-\prod_{j=2}^k
+            \left(1-\sum_{i<j}\ind_{\{b_i=b_j\}}\right).
+\end{equation}
+If the labels are distinct every factor is one. At the first repeat
+there is exactly one earlier match, so one factor vanishes, even if
+later factors are negative.
+
+Multiply $I_\pi F$ by \eqref{eq:repeat}, which leaves it unchanged,
+and expand. A term chooses $d\ge1$ distinct positions $j$, with one
+earlier partner $i$ for each, and has sign $(-1)^{d+1}$. The chosen
+links form a forest on the $k$ current blocks. Indeed, the largest
+index on a cycle would have two earlier partners. Thus each term
+is, up to sign, $I_{\pi'}F$ with $\pi'$ obtained by merging linked
+blocks, raising the rank by exactly $d$. No other constraints have
+been imposed on the blocks by $I_\pi$.
+
+Continue to completion. Rank increases at every step and is at most
+$n-1$. Every finished term has positive rank because $S$ was nonempty.
+Taking expectations gives the stated polynomial. To count its terms,
+put $B=\binom k2$. A step of size $d$ has at most $\binom Bd\le B^d$
+choices, counting separately even terms with the same resulting
+partition. The edge choice adds no factor. For each ordered composition
+of $r$ there are at most $B^r$ paths of those step sizes. There are
+$2^{r-1}$ such compositions, proving the coefficient bound.
+Finally $2B\le k^2$, so the tail is at most
+\[
+          \tfrac12\sum_{r\ge M}(k^2/m)^r\le(k^2/m)^M .
+\]
+This argument includes jumps across rank $M$ by truncating only
+after the full expansion.
+\end{proof}
+
+\section{Transfer to arbitrary host sizes}\label{sec:transfer}
+
+For $m\le N$ let $Q_\phi(S)$ be the hypergraph on $[N]$ obtained
+from a map $\phi:[n]\to[m]$ by taking the \emph{set} of images
+$\phi(e)$ for $e\in S$ with $|\phi(e)|=k$. We discard collapsed
+edges and keep repeated images just once. For independent uniform
+labels the empty quotient has probability $z_S(m)$.
+
+\begin{lemma}[Fang and Huang {\cite[Lemma 4.1]{FH}}]\label{lem:nodes}
+For $m_j=\lfloor N/j^2\rfloor$, $1\le j\le M$, there are real
+weights $\beta_j$ with
+\begin{equation}\label{eq:nodes}
+ \sum_{j=1}^M\beta_j p(1/m_j)=p(0)\quad(\deg p<M),\qquad
+ \sum_{j=1}^M|\beta_j|\le4M .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We include the estimate for our parameters. The scaled nodes
+$x_j=N/m_j$ satisfy $0\le x_j-j^2<j^2/m_j\le M^{-4}$ since
+$M^6\le m_j\le M^8$. They are distinct. Lagrange interpolation
+at zero gives weights $\beta_j=\prod_{i\ne j}x_i/(x_i-x_j)$,
+unchanged by dividing the nodes by $N$. For exact square nodes,
+factoring $i^2-j^2$ gives
+\[
+             \prod_{i\ne j}\frac{i^2}{i^2-j^2}
+             =2(-1)^{j-1}\frac{(M!)^2}{(M-j)!(M+j)!},
+\]
+of absolute value at most two. Each numerator grows by a factor
+at most $1+M^{-4}$, and each absolute denominator retains a factor
+at least $1-M^{-4}$, since the errors are one-sided and gaps between
+squares are at least one. The natural logarithm of the resulting
+factor is at most $2(M-1)/(M^4-1)<\log 2$ for $M\ge4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $n\ge t$ use the function of Lemma~\ref{lem:finite} and set
+\[
+            f(S)=\sum_{j=1}^M\beta_j\,
+                     \E_{m_j}\big[f_N(Q_\phi(S))\big],
+\]
+where the subscript records the number of labels. We verify the
+certificate conditions of Section~\ref{sec:certificate}.
+
+\smallskip\noindent\emph{Fourier support.}
+Fix $\phi$ and a clique-free frequency $D$ of $f_N$.
+The sign $\chi_D(Q_\phi(S))$ depends only on input bits in
+\[
+                 H_D=\{e\in E_n:|\phi(e)|=k,\ \phi(e)\in D\}.
+\]
+If $K_U\subseteq H_D$, each pair in $U$ lies in some edge of $K_U$,
+so all $t$ labels on $U$ are distinct. Then $K_{\phi(U)}\subseteq D$,
+a contradiction. A function depending only on $H_D$ has Walsh
+support on subsets of $H_D$, by averaging any outside bit. This
+works even when several edges feed the same image bit. By linearity
+$f$ has clique-free Fourier support.
+
+\smallskip\noindent\emph{At most $t$ active vertices.}
+For $S=\varnothing$, \eqref{eq:nodes} gives $f(S)=2^M-1$.
+For $1\le v=v(S)\le t$, condition on the partition of the active
+vertices into equal-label classes. The value of $f_N$ on the quotient
+depends only on this partition, by permutation invariance. A particular
+partition into $b$ blocks occurs with probability
+\[
+             \frac{(m)_b}{m^v}
+                =m^{b-v}\prod_{i=0}^{b-1}(1-i/m).
+\]
+As a polynomial in $1/m$ this has degree at most $v-1<M$.
+Its constant coefficient vanishes except for the discrete partition,
+where it is one. Thus \eqref{eq:nodes} selects the injective image
+and $f(S)=(-1)^{|S|+1}$.
+
+\smallskip\noindent\emph{More than $t$ active vertices.}
+Add edges of $S$ in any fixed order until their union first exceeds
+$t$ vertices. This subgraph uses at most $t+k$ vertices. An injective
+labelling on them gives more than $t$ active vertices in the quotient,
+since further images cannot erase existing edges. Consequently
+\[
+           \Pr_m(0<v(Q_\phi(S))\le t)\le \binom{t+k}2/m .
+\]
+The large quotients contribute at most $M^{-3}$ in absolute value
+before weighting. For the empty quotient the value $2^M-1$ is too
+large for a direct collision estimate. Instead the signed sum cancels
+the low-degree terms of Lemma~\ref{lem:collision} exactly,
+\[
+ \sum_j\beta_j z_S(m_j)
+   =\sum_j\beta_j\big[z_S(m_j)-p_S(1/m_j)\big].
+\]
+Since $m_j\ge M^6\ge4k^2$, \eqref{eq:tail} and \eqref{eq:nodes}
+now give
+\begin{align*}
+ |f(S)|&\le 4M\left[(2^M-1)(k^2/M^6)^M+
+                  \binom{t+k}2 M^{-6}+M^{-3}\right]\\
+       &\le 4M\left[(2/M^4)^M+2/M^4+M^{-3}\right]
+        \le 12/M^3+4/M^2<1 .
+\end{align*}
+Here $k\le t\le\binom t2\le M$ and $(2/M^4)^M\le M^{-4}$ for $M\ge4$.
+This proves \eqref{eq:cert} uniformly in $n$. Lemma~\ref{lem:reduction}
+completes the proof.
+\end{proof}
+
+\clearpage
+\section*{Finite checks}
+The proof for hypergraphs requires no computation. Two accompanying
+programs test the identities separately. The examples below the
+threshold test individual steps only.
+
+\paragraph{Collision coefficients.}
+For an independent way to compute $z_S$, sum $(m)_{|\pi|}/m^n$ over
+all partitions $\pi$ of $[n]$ in which every edge repeats a block.
+The program \texttt{audit.cpp} compares these coefficients with the
+recursion of Lemma~\ref{lem:collision}, grouping the forests on a chosen
+edge by the partition they induce. A block of size $s$ has $(s-1)!$
+possible trees, since each vertex after the first chooses one earlier
+vertex in that block. The comparison covers all $3\,179\,628$ nonempty
+systems for $k=3,4$ with $k\le n\le6$ and $k=5$ with $5\le n\le7$.
+The program also checks the projection error in
+\eqref{eq:eta} on the full $20$-bit cube for $(N,t,k)=(6,5,3)$.
+
+\paragraph{Product measures.}
+The program \texttt{check.py} tests the signed reflections by exact
+matrix arithmetic. It also enumerates maximal separated pairs on a
+support where two tetrahedra are possible witnesses. On the two sides
+of a bipartite graph, join $x$ to $y$ when their difference contains
+a copy. Every nonempty maximal pair is obtained by intersecting rows
+of the adjacency matrix and then taking all common neighbors on the
+other side. This tests the predicted full cylinders for several choices
+of marginal probabilities. The same program checks the Walsh support,
+interpolation identities and numerical estimates.
+
+\paragraph{AI disclosure.}
+AI agents developed the argument presented here, wrote the manuscript
+and verification code, and carried out preliminary checks.
+
+\paragraph{Licence.}
+This paper (PDF and \LaTeX{} source) and its overview are licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International
+(CC BY 4.0)}. The verification programs, expected outputs and check guide
+are excluded from this grant.
+
+\begin{thebibliography}{EFF}
+\small
+\bibitem[Ba]{Ba} E.~Badalov,
+\href{https://doi.org/10.6084/m9.figshare.35188636.v1}{Five-clique-intersecting
+triple systems on up to thirteen vertices}, Figshare, version 1 (2026).
+\bibitem[BZ]{BZ} A.~Berger and Y.~Zhao,
+\href{https://arxiv.org/abs/2103.12671v2}{$K_4$-intersecting families of graphs},
+\emph{J. Combin. Theory Ser. B} \textbf{163} (2023), 112--132.
+Numbering follows arXiv:2103.12671v2.
+\bibitem[EFF]{EFF} D.~Ellis, Y.~Filmus and E.~Friedgut,
+\href{https://arxiv.org/abs/1010.4909v4}{Triangle-intersecting families of graphs},
+\emph{J. Eur. Math. Soc.} \textbf{14} (2012), 841--885.
+Numbering follows arXiv:1010.4909v4.
+\bibitem[FH]{FH} Y.~Fang and H.~Huang,
+\href{https://arxiv.org/abs/2611.27793v1}{Extremal $K_t$-intersecting graph
+families for large $t$}, arXiv:2611.27793v1 (20 November 2026).
+\bibitem[Ge]{Ge} S.~Ge,
+\href{https://math.mit.edu/documents/spur/2022Ge.pdf}{Extension of
+$K_4$-intersecting families of graphs}, MIT SPUR (2022).
+\bibitem[MZ]{MZ} N.~Mani and O.~J.~Zhang,
+\href{https://math.mit.edu/research/highschool/primes/materials/2024/Mani-Zhang.pdf}{Tetrahedron-intersecting
+families of 3-uniform hypergraphs}, manuscript (7 May 2025).
+\bibitem[V]{V} V.~I.~Voloshin,
+\href{https://doi.org/10.1090/fim/017}{Coloring Mixed Hypergraphs:
+Theory, Algorithms and Applications}, Fields Institute Monographs
+\textbf{17}, American Mathematical Society, 2002.
+\end{thebibliography}
+\end{document}

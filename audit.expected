@@ -1,0 +1,18 @@
+k=3 equality types 5, with a negative factor 1
+k=4 equality types 15, with a negative factor 5
+k=5 equality types 52, with a negative factor 26
+k=6 equality types 203, with a negative factor 127
+k=7 equality types 877, with a negative factor 645
+k=8 equality types 4140, with a negative factor 3376
+k=9 equality types 21147, with a negative factor 18527
+kernel 1048576 entries, max absolute numerator 210, pair majorant 240, denominator 1048576
+n=3 k=3 nonempty systems 1, coefficient peaks 3 2
+n=4 k=3 nonempty systems 15, coefficient peaks 3 7 6
+n=5 k=3 nonempty systems 1023, coefficient peaks 3 9 15 14
+n=6 k=3 nonempty systems 1048575, coefficient peaks 3 9 21 36 30
+n=4 k=4 nonempty systems 1, coefficient peaks 6 11 6
+n=5 k=4 nonempty systems 31, coefficient peaks 6 25 60 36
+n=6 k=4 nonempty systems 32767, coefficient peaks 6 25 90 239 150
+n=5 k=5 nonempty systems 1, coefficient peaks 10 35 50 24
+n=6 k=5 nonempty systems 63, coefficient peaks 10 65 300 476 240
+n=7 k=5 nonempty systems 2097151, coefficient peaks 10 71 360 1799 3010 1560
