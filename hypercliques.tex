@@ -35,7 +35,7 @@
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
-{\small\scshape\color{ink} 21 December 2026}\\[11pt]
+{\small\scshape\color{ink} 21 December 2026, revised 23 December 2026}\\[11pt]
 {\LARGE\bfseries Clique intersections in uniform hypergraphs\\[4pt]
 for large cliques}\\[10pt]
 {\large Shrish Premkrishna}\quad{\small\itshape Project lead}
@@ -47,9 +47,11 @@ Suppose $x\cap y$ contains a clique on $t$ vertices for all $x,y\in\F$,
 including $x=y$.
 For $n\ge t\ge2048$ and $3\le k\le t-2$, the maximum density is
 $2^{-\binom tk}$, with equality only for the family of all hypergraphs
-containing a fixed copy. This answers a question of Fang and Huang for
-each fixed $k\ge3$. We prove a product-measure bound for two families
-whose cross-pairs differ on a clique, and characterize equality.
+containing a fixed copy. For all sufficiently large $t$ this was first
+posted by V\'azquez Velasco on 12 December 2026, in answer to a question
+of Fang and Huang. We give an explicit threshold. We also prove a
+product-measure bound for two families whose cross-pairs differ on a
+clique, and characterize equality.
 We adapt Fang and Huang's Fourier construction. A bound on the
 coefficients of a collision probability polynomial allows the construction
 to work for arbitrarily many vertices.
@@ -147,9 +149,17 @@ prescribed four-set.
 
 Fang and Huang \cite[Theorem 1.2]{FH} proved the graph result for large
 $t$. Their Question 7.2 asks whether the method extends to the size bound
-for fixed uniformity and sufficiently large $t$. Corollary~\ref{cor:uniform}
-answers this for each fixed $k\ge3$, allowing $k$ to vary as well.
-The moving endpoint $k=t-1$ and stability are outside our conclusions.
+for fixed uniformity and sufficiently large $t$. The answer was first
+posted by V\'azquez Velasco \cite{VV1} on 12 December 2026, for all
+sufficiently large $t$ and all $2\le k<t$, with a threshold independent
+of~$k$, for two families and with the cases of equality. The method is
+similar, since both proofs extend that of Fang and Huang. The companion
+note \cite{VV2} gives the version for agreement and treats many other
+target hypergraphs. We found these notes only after this paper was public.
+What we add is the explicit threshold and Theorem~\ref{thm:main} for
+arbitrary product measures, with its cases of equality.
+The endpoint $k=t-1$ is treated in \cite{VV1} for large $t$ and is outside
+our conclusions, as is stability.
 The number $2048$ is a sufficient threshold. We have made no attempt
 to optimize it.
 
@@ -578,7 +588,7 @@ This paper (PDF and \LaTeX{} source) and its overview are licensed under
 (CC BY 4.0)}. The verification programs, expected outputs and check guide
 are excluded from this grant.
 
-\begin{thebibliography}{EFF}
+\begin{thebibliography}{VV1}
 \small
 \bibitem[Ba]{Ba} E.~Badalov,
 \href{https://doi.org/10.6084/m9.figshare.35188636.v1}{Five-clique-intersecting
@@ -604,5 +614,12 @@ families of 3-uniform hypergraphs}, manuscript (7 May 2025).
 \href{https://doi.org/10.1090/fim/017}{Coloring Mixed Hypergraphs:
 Theory, Algorithms and Applications}, Fields Institute Monographs
 \textbf{17}, American Mathematical Society, 2002.
+\bibitem[VV1]{VV1} A.~V\'azquez Velasco,
+\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/a0afc4cb6/results/posets-and-topology/r075-clique-intersecting-hypergraphs/PROOF.md}{Clique intersections in uniform hypergraphs}, note r075 of
+12 December 2026 in the GitHub repository \emph{aadrianvv/kiwi-math-slopdrop},
+commit a0afc4cb6.
+\bibitem[VV2]{VV2} A.~V\'azquez Velasco,
+\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/a0afc4cb6/self-posed/r128-typical-hypergraph-targets/PROOF.md}{Intersections containing a typical uniform hypergraph}, note r128
+of 12 December 2026 in the same repository, commit a0afc4cb6.
 \end{thebibliography}
 \end{document}

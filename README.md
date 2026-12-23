@@ -1,12 +1,14 @@
 # Clique intersections in uniform hypergraphs for large cliques
 
-**Shrish Premkrishna** · Project lead · 21 December 2026
+**Shrish Premkrishna** · Project lead · 21 December 2026, revised 23 December 2026
 
 [Read the paper](hypercliques.pdf) · [LaTeX source](hypercliques.tex) · [Reproduce the checks](CHECKS.md)
 
 Fix a set of $t$ vertices and take every labelled $k$-uniform hypergraph on $[n]$ containing all $M=\binom{t}{k}$ edges on those vertices. This family has density $2^{-M}$. Could a larger family work if the shared clique could vary from pair to pair? We include pairs of the form $(x,x)$.
 
-**For $n\ge t\ge2048$ and $3\le k\le t-2$, the answer is no.** The construction above gives every family of maximum size, up to the choice of the $t$ vertices. This answers [Fang and Huang’s Question 7.2](https://arxiv.org/pdf/2611.27793v1#page=22) for each fixed $k\ge3$. The same threshold works throughout the stated range of varying $k$.
+**For $n\ge t\ge2048$ and $3\le k\le t-2$, the answer is no.** The construction above gives every family of maximum size, up to the choice of the $t$ vertices. This concerns [Fang and Huang’s Question 7.2](https://arxiv.org/pdf/2611.27793v1#page=22), which asks for the bound for each fixed $k$ and all large $t$. The same threshold works throughout the stated range of varying $k$.
+
+**The answer to that question was posted earlier.** Adrián Vázquez Velasco posted it on December 12, 2026 ([note r075](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/a0afc4cb6/results/posets-and-topology/r075-clique-intersecting-hypergraphs/PROOF.md)), for all sufficiently large $t$ and all $2\le k<t$, with a threshold independent of $k$, for two families and with the cases of equality. This includes the graphs and the endpoint $k=t-1$. The method is similar: both proofs extend Fang and Huang’s. The companion [note r128](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/a0afc4cb6/self-posed/r128-typical-hypergraph-targets/PROOF.md) has the version for agreement and treats many other target hypergraphs. We found these notes only after this paper was public. What this paper adds is the explicit threshold $t\ge2048$ and the bound for arbitrary product measures with its cases of equality.
 
 ## Two families and arbitrary edge probabilities
 
@@ -26,7 +28,7 @@ If one tests only distinct pairs in a single family, the bound remains valid. Th
 
 The proof adapts [Fang and Huang’s Fourier construction](https://arxiv.org/abs/2611.27793v1). Signed reflections on individual edge bits extend the spectral bound to product laws. On a finite host, counting pairs of overlapping cliques controls the correction to the Fourier certificate. Random vertex labels then transfer it to every host size. Lemma 5 bounds the coefficients of the probability that every edge contains a repeated label, uniformly in the number of vertices and edges. The associated counting polynomial is the chromatic polynomial of a pure $C$-hypergraph in [Voloshin’s terminology](https://doi.org/10.1090/fim/017).
 
-For graphs ($k=2$), the paper uses Fang and Huang’s Theorem 2.1 to obtain the two-family conclusions for sufficiently large $t$. This gives the size and uniqueness parts of [Berger and Zhao’s Conjecture 1.6](https://arxiv.org/pdf/2103.12671v2#page=2) in that range. No explicit threshold is given for graphs. The paper does not address $k=t-1$ or establish stability.
+For graphs ($k=2$), the paper uses Fang and Huang’s Theorem 2.1 to obtain the two-family conclusions for sufficiently large $t$. This gives the size and uniqueness parts of [Berger and Zhao’s Conjecture 1.6](https://arxiv.org/pdf/2103.12671v2#page=2) in that range. No explicit threshold is given for graphs. The paper does not address $k=t-1$, which is treated in [note r075](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/a0afc4cb6/results/posets-and-topology/r075-clique-intersecting-hypergraphs/PROOF.md) for large $t$, or establish stability.
 
 The hypergraph proof requires no computation. The [reproduction guide](CHECKS.md) describes the finite tests and the PDF build.
 
