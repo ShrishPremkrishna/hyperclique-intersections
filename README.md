@@ -8,7 +8,12 @@ Fix a set of $t$ vertices and take every labelled $k$-uniform hypergraph on $[n]
 
 **For $n\ge t\ge2048$ and $3\le k\le t-2$, the answer is no.** The construction above gives every family of maximum size, up to the choice of the $t$ vertices. This concerns [Fang and Huang’s Question 7.2](https://arxiv.org/pdf/2611.27793v1#page=22), which asks for the bound for each fixed $k$ and all large $t$. The same threshold works throughout the stated range of varying $k$.
 
-**The answer to that question was posted earlier.** Adrián Vázquez Velasco posted it on December 12, 2026 ([note r075](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/a0afc4cb6/results/posets-and-topology/r075-clique-intersecting-hypergraphs/PROOF.md)), for all sufficiently large $t$ and all $2\le k<t$, with a threshold independent of $k$, for two families and with the cases of equality. This includes the graphs and the endpoint $k=t-1$. The method is similar: both proofs extend Fang and Huang’s. The companion [note r128](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/a0afc4cb6/self-posed/r128-typical-hypergraph-targets/PROOF.md) has the version for agreement and treats many other target hypergraphs. We found these notes only after this paper was public. What this paper adds is the explicit threshold $t\ge2048$ and the bound for arbitrary product measures with its cases of equality.
+**The answer to that question was posted earlier, in two places.** We found both only after this paper was public.
+
+- Adrián Vázquez Velasco posted it on December 12, 2026 ([note r075](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/a0afc4cb6/results/posets-and-topology/r075-clique-intersecting-hypergraphs/PROOF.md)), for all sufficiently large $t$ and all $2\le k<t$, with a threshold independent of $k$, for two families and with the cases of equality. This includes the graphs and the endpoint $k=t-1$. The companion [note r128](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/a0afc4cb6/self-posed/r128-typical-hypergraph-targets/PROOF.md) has the version for agreement and treats many other target hypergraphs.
+- The GitHub user wispiANt posted a [proof in Lean](https://github.com/wispiANt/lean-proofs/tree/5cf087e1a7/cliqueintersecting) on December 17, 2026, for one family and $3\le k\le t-2$, with the explicit threshold $t\ge4096$ and the case of equality.
+
+The methods are similar: all of these proofs extend Fang and Huang’s. What this paper adds is the bound for arbitrary product measures with its cases of equality, and the threshold $2048$ in place of $4096$.
 
 ## Two families and arbitrary edge probabilities
 
